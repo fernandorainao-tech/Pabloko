@@ -4844,6 +4844,7 @@ function renderHome() {
 
 // ===================== QUIZ FLOW =====================
 function startQuiz(topicId) {
+  var qc = el("qcard"); if (qc) qc.classList.remove("qcard-exit", "qcard-enter");   // seguro: la tarjeta siempre parte visible
   state.topicId = topicId;
   state.current = 0;
   state.answers = [];
@@ -5018,6 +5019,7 @@ function nextQuestion() {
         });
       });
     } else {
+      qcard.classList.remove("qcard-exit");   // si no se quita, la tarjeta queda invisible (opacity 0) al volver a empezar
       finishQuiz();
     }
   }, 260);
